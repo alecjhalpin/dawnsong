@@ -1,0 +1,36 @@
+Test Case '-[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong]' passed (0.053 seconds).
+Test Case '-[DawnsongTests.AppTests testFlockIsStableAndLargeEnough]' passed (0.008 seconds).
+Test Case '-[DawnsongTests.AppTests testFreeAndPaidContent]' passed (0.003 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.064 (0.068) seconds
+Test Case '-[DawnsongTests.EngineTests testCellSetBehavesLikeASet]' passed (0.020 seconds).
+Test Case '-[DawnsongTests.EngineTests testConflictsAndSolvedCheck]' passed (0.730 seconds).
+Test Case '-[DawnsongTests.EngineTests testEncodingRoundTrips]' passed (0.540 seconds).
+Test Case '-[DawnsongTests.EngineTests testEveryDeductionIsSound]' passed (1.075 seconds).
+Test Case '-[DawnsongTests.EngineTests testGeneratedPuzzlesHaveExactlyOneSolution]' passed (4.615 seconds).
+Test Case '-[DawnsongTests.EngineTests testSameSeedGivesSamePuzzle]' passed (0.053 seconds).
+Test Case '-[DawnsongTests.EngineTests testTreesAreConnected]' passed (0.011 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.043 (7.052) seconds
+Test Case '-[DawnsongTests.GameTests testAutoMarksFollowBirds]' passed (0.009 seconds).
+Test Case '-[DawnsongTests.GameTests testCluesAppearOnlyAfterTheyAreTaught]' passed (0.029 seconds).
+Test Case '-[DawnsongTests.GameTests testDailyCalendar]' passed (0.368 seconds).
+Test Case '-[DawnsongTests.GameTests testEndlessMakesEveryDifficulty]' passed (36.964 seconds).
+Test Case '-[DawnsongTests.GameTests testEveryBundledLevelLoads]' passed (0.201 seconds).
+Test Case '-[DawnsongTests.GameTests testHintsAloneSolveEveryKindOfBoard]' passed (0.220 seconds).
+Test Case '-[DawnsongTests.GameTests testHintsPointOutMistakesFirst]' passed (0.001 seconds).
+Test Case '-[DawnsongTests.GameTests testLevelsOpenWithSlack]' passed (0.001 seconds).
+Test Case '-[DawnsongTests.GameTests testLifeListGrowsAtMilestones]' passed (0.005 seconds).
+Test Case '-[DawnsongTests.GameTests testPlacingTheSolutionWins]' passed (0.005 seconds).
+Test Case '-[DawnsongTests.GameTests testPostsCannotBeChanged]' passed (0.027 seconds).
+Test Case '-[DawnsongTests.GameTests testSavedBoardsRestoreAndIgnoreBadCells]' passed (0.001 seconds).
+Test Case '-[DawnsongTests.GameTests testSaveRoundTripsAndToleratesOldFiles]' passed (0.011 seconds).
+Test Case '-[DawnsongTests.GameTests testStreaksAndHints]' passed (0.001 seconds).
+Test Case '-[DawnsongTests.GameTests testTapCyclesThroughMarkBirdEmpty]' passed (0.001 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 37.844 (37.852) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 44.951 (44.974) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 44.951 (44.976) seconds
+Test Case '-[DawnsongUITests.PlayTests testAccessibilityAudit]' passed (39.417 seconds).
+Test Case '-[DawnsongUITests.PlayTests testNewPlayerCanFinishTheFirstBoard]' passed (48.899 seconds).
+Test Case '-[DawnsongUITests.PlayTests testTappingATileMarksThenPlacesThenClears]' passed (16.732 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 105.049 (105.055) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 105.049 (105.056) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 105.049 (105.058) seconds

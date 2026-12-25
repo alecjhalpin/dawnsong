@@ -1,0 +1,4 @@
+10:10:59 build
+10:11:56 boot iPhone 17 26.5
+10:17:47 test
+10:22:49 tests exit 0
