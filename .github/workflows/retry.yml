@@ -1,0 +1,28 @@
+name: Retry dropped jobs
+# GitHub cancels a job that waits too long for a free Mac. This starts those jobs again.
+# It leaves the run alone if any job really failed, and gives up after 8 attempts.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 8
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          failed=$(gh api "repos/$GH_REPO/actions/runs/$RUN/jobs?per_page=50" --jq '[.jobs[] | select(.conclusion == "failure")] | length')
+          dropped=$(gh api "repos/$GH_REPO/actions/runs/$RUN/jobs?per_page=50" --jq '[.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0)] | length')
+          echo "failed: $failed, dropped: $dropped"
+          if [ "$failed" -eq 0 ] && [ "$dropped" -gt 0 ]; then
+            sleep 120
+            gh run rerun "$RUN" --failed
+          fi

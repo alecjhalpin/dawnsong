@@ -67,6 +67,8 @@ In your app, open **Monetization > In-App Purchases** and add one:
 
 In **Actions > Release**, choose **Run workflow** and keep the defaults. It uploads the build, the listing text and the screenshots.
 
+If the run stops with "The job was not acquired by Runner", GitHub had no free Mac. Nothing was uploaded, so choose **Re-run failed jobs**.
+
 If the signing step fails, or Apple emails you about an invalid signature, run it again with **signing: certificate** and **what: build**.
 
 The build appears under **TestFlight** once Apple has processed it, usually within an hour. Install the TestFlight app on your iPhone and play it before you submit. Check these:
