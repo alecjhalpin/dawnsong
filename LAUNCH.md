@@ -6,7 +6,9 @@ Never paste the key from step 5 into a chat, an issue or a file in this reposito
 
 ## 1. Join the Apple Developer Program
 
-[Enroll](https://developer.apple.com/programs/enroll/) as an individual ($99 a year). Your legal name appears as the seller on the App Store. Approval often takes a day or two, and sometimes longer.
+[Enroll](https://developer.apple.com/programs/enroll/) as an individual ($99 a year). Your legal name appears as the seller on the App Store. Turn on two-factor sign-in for your Apple Account first, and type your name exactly as it is on your ID.
+
+Do this before anything else. Approval often takes a day or two, but developers have [reported waits of weeks](https://developer.apple.com/forums/thread/822540) in 2026. If it's still pending after three days, contact Apple Developer Support.
 
 Skip this if you already have an account.
 
@@ -95,4 +97,4 @@ On the version page, pick the build, attach the Full Flock purchase, and fill in
 
 If you want to sell in the EU, Apple also asks you to declare whether you are a trader. Traders must show an address, phone number and email on the store page.
 
-Then press **Add for Review**.
+Then press **Add for Review**. Reviews usually run slower in late December.
