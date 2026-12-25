@@ -2,7 +2,7 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'fastlane/**']
+    paths-ignore: ['**.md', 'docs/**', 'fastlane/**', 'Tools/store/**']
   workflow_dispatch:
 
 concurrency:
