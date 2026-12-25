@@ -1,0 +1,30 @@
+{
+  "identifier": "DA5150AB",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "6.99",
+      "familyShareable": true,
+      "internalID": "6700000001",
+      "localizations": [
+        {
+          "description": "All habitats, endless boards, more hints",
+          "displayName": "Full Flock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.alechalpin.dawnsong.fullflock",
+      "referenceName": "Full Flock",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
