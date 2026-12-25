@@ -1,0 +1,94 @@
+5.7M	build/Dawnsong.xcarchive/Products/Applications/Dawnsong.app
+ambience.m4a
+AppIcon60x60@2x.png
+AppIcon76x76@2x~ipad.png
+Assets.car
+daily.txt
+Dawnsong
+habitat0.txt
+habitat1.txt
+habitat2.txt
+habitat3.txt
+habitat4.txt
+habitat5.txt
+habitat6.txt
+habitat7.txt
+hint.wav
+Info.plist
+mark.wav
+oops.wav
+PkgInfo
+PrivacyInfo.xcprivacy
+tap.wav
+unlock.wav
+unmark.wav
+{
+  "BuildMachineOSBuild" => "25G342"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Dawnsong"
+  "CFBundleExecutable" => "Dawnsong"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "com.alechalpin.dawnsong"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Dawnsong"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "23F81a"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "23F81a"
+  "DTSDKName" => "iphoneos26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "ITSAppUsesNonExemptEncryption" => false
+  "LSApplicationCategoryType" => "public.app-category.puzzle-games"
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "17.0"
+  "NSAccentColorName" => "AccentColor"
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => true
+    "UISceneConfigurations" => {
+    }
+  }
+  "UIApplicationSupportsIndirectInputEvents" => true
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchScreen" => {
+    "UIColorName" => "LaunchBackground"
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UISupportedInterfaceOrientations~ipad" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationPortraitUpsideDown"
+    2 => "UIInterfaceOrientationLandscapeLeft"
+    3 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UISupportedInterfaceOrientations~iphone" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+}
