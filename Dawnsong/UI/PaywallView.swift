@@ -48,6 +48,7 @@ struct PaywallView: View {
                     Link("Terms", destination: Links.terms)
                 }
                 .font(.label(.footnote)).foregroundStyle(Theme.softInk).lineLimit(1).minimumScaleFactor(0.7)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .frame(minHeight: 44)
             }
             .padding(.horizontal, 24).padding(.top, 14)

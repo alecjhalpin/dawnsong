@@ -28,8 +28,9 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
+      max-parallel: 3   # GitHub drops jobs that wait too long for a Mac, so ask for a few at a time
       matrix:
-        job: [shots-iphone, tests, shots-small, shots-ipad, purchase, archive]
+        job: [shots-iphone, shots-ipad, archive, tests, shots-small, purchase]
     permissions:
       contents: write   # publishes logs and screenshots to a ci/<job> branch
     steps:
