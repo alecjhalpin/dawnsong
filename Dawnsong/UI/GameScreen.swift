@@ -78,7 +78,8 @@ struct GameTable: View {
                         .padding(.horizontal, 24)
                         .frame(maxHeight: .infinity)
                     } else {
-                        Spacer(minLength: 8)
+                        // Slides up after a win so the panel leaves the board in view.
+                        Spacer(minLength: 8).frame(maxHeight: win == nil ? .infinity : 8)
                         board.frame(maxWidth: 760).padding(.horizontal, 12)
                         Spacer(minLength: 12)
                         footer.frame(maxWidth: 600).padding(.horizontal, 16).padding(.bottom, 10)

@@ -78,3 +78,21 @@ final class PurchaseUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["The Full Flock is yours"].waitForExistence(timeout: 20))
     }
 }
+
+/// Takes pictures of the iPad on its side. Run by Tools/ci/shots.sh.
+final class LandscapeTests: XCTestCase {
+    override func tearDown() { XCUIDevice.shared.orientation = .portrait }
+
+    func testLandscape() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = XCUIApplication()
+        for scene in ["today", "posts", "hint", "win"] {
+            app.launchArguments = ["-demo", scene, "-unlocked"]
+            app.launch()
+            sleep(scene == "win" ? 9 : 3)
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = "landscape-\(scene)"; shot.lifetime = .keepAlways
+            add(shot)
+        }
+    }
+}

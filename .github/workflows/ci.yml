@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [tests, purchase, shots-iphone, shots-ipad, archive]
+        job: [shots-iphone, tests, shots-small, shots-ipad, purchase, archive]
     permissions:
       contents: write   # publishes logs and screenshots to a ci/<job> branch
     steps:

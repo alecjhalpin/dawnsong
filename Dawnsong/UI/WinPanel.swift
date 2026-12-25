@@ -51,7 +51,6 @@ struct WinPanel: View {
             .padding(.horizontal, 12).padding(.bottom, 10)
         }
         .frame(maxWidth: .infinity)
-        .accessibilityIdentifier("win-panel")
     }
 
     private var headline: String {
