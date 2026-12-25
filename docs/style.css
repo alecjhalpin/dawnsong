@@ -1,0 +1,6 @@
+:root{--paper:#F7F0E1;--card:#FFFBF1;--ink:#20343A;--soft:#5C6B6B;--accent:#B8401F;--pine:#1F5F57;--line:#E4D8BF}
+@media(prefers-color-scheme:dark){:root{--paper:#101B28;--card:#1B2A3B;--ink:#F3ECDC;--soft:#A9B4BB;--accent:#F58A6B;--pine:#7FC4B6;--line:#2C3E52}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 ui-rounded,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 64px}h1,h2{font-family:ui-serif,Georgia,serif;line-height:1.15;text-wrap:balance}h1{font-size:2.4rem;margin:.3em 0}h2{font-size:1.35rem;margin-top:2em}
+a{color:var(--accent)}img.icon{width:112px;height:112px;border-radius:25px}.birds{display:flex;gap:4px;margin:20px 0}.birds img{width:30%;max-width:150px}
+nav{display:flex;gap:20px;padding:16px 20px;max-width:680px;margin:0 auto}footer{color:var(--soft);border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:.9rem}
