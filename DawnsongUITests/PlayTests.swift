@@ -36,6 +36,7 @@ final class PlayTests: XCTestCase {
         app.buttons["intro-done"].tap()
         let tile = app.descendants(matching: .any)["tile-0"]
         XCTAssertTrue(tile.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(tile.frame.width * 5, app.frame.width * 0.88, "the board should fill the width of the phone")
         for expected in ["marked", ", bird", "empty"] {
             tile.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             let changed = expectation(for: NSPredicate(format: "label CONTAINS %@", expected), evaluatedWith: tile)
@@ -90,7 +91,7 @@ final class LandscapeTests: XCTestCase {
             app.launchArguments = ["-demo", scene, "-unlocked"]
             app.launch()
             sleep(scene == "win" ? 9 : 3)
-            let shot = XCTAttachment(screenshot: app.screenshot())
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             shot.name = "landscape-\(scene)"; shot.lifetime = .keepAlways
             add(shot)
         }

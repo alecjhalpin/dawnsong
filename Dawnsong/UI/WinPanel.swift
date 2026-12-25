@@ -11,6 +11,8 @@ struct WinSummary {
 struct WinPanel: View {
     let summary: WinSummary
     let id: LevelID
+    /// Short screens drop the headline so the board stays in view.
+    var compact = false
     let replay: () -> Void
     let next: (LevelID) -> Void
     let close: () -> Void
@@ -19,14 +21,14 @@ struct WinPanel: View {
     var body: some View {
         VStack {
             Spacer()
-            VStack(spacing: 16) {
+            VStack(spacing: compact ? 10 : 16) {
                 if let bird = summary.newBirds.first.flatMap({ Species.byID[$0] }) {
                     VStack(spacing: 6) {
-                        SingingBird(species: bird).frame(width: 120, height: 120)
+                        SingingBird(species: bird).frame(width: compact ? 88 : 120, height: compact ? 88 : 120)
                         Text("New on your life list").font(.label(.subheadline)).foregroundStyle(Theme.accent)
                         Text(bird.name).font(.display(.title2)).foregroundStyle(Theme.ink)
                     }
-                } else {
+                } else if !compact {
                     Text(headline).font(.display(.title2)).foregroundStyle(Theme.ink)
                 }
                 HStack(spacing: 10) {
@@ -41,9 +43,10 @@ struct WinPanel: View {
                     if hasNext { Button("Done", action: close) }
                 }
                 .font(.label(.subheadline)).foregroundStyle(Theme.ink)
+                .lineLimit(1).minimumScaleFactor(0.7)
                 .frame(minHeight: 44)
             }
-            .padding(.horizontal, 22).padding(.top, 22).padding(.bottom, 10)
+            .padding(.horizontal, compact ? 16 : 22).padding(.top, compact ? 16 : 22).padding(.bottom, compact ? 4 : 10)
             .frame(maxWidth: 520)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
             .compositingGroup()

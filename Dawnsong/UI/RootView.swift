@@ -31,7 +31,7 @@ struct TodayView: View {
                         if !model.isUnlocked { flockCard }
                     }
                     .padding(.horizontal, 16)
-                    .frame(maxWidth: 640)
+                    .frame(maxWidth: 720)
                 }
                 .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)

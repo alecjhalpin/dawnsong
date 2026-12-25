@@ -16,13 +16,16 @@ struct PaywallView: View {
         ScrollView {
             VStack(spacing: 20) {
                 header
-                if !model.isUnlocked {
-                    VStack(spacing: 6) {
-                        Text("Unlock the Full Flock").font(.display(.title)).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
-                        Text("One payment. No ads and no subscription.").font(.label(.subheadline, .medium)).foregroundStyle(Theme.softInk)
-                    }
-                }
                 VStack(alignment: .leading, spacing: 14) {
+                    if !model.isUnlocked {
+                        VStack(spacing: 6) {
+                            Text("Unlock the Full Flock").font(.display(.title)).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                            Text("One payment. No ads and no subscription.").font(.label(.subheadline, .medium)).foregroundStyle(Theme.softInk)
+                        }
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .padding(.bottom, 4)
+                    }
                     line("map.fill", "Five more habitats", "225 boards, from the Marsh to the High Canopy")
                     line("music.note", "Duets", "A new kind of clue that starts in the Meadow")
                     line("infinity", "Endless boards", "Fresh puzzles at four difficulties")
@@ -30,17 +33,27 @@ struct PaywallView: View {
                     line("calendar", "Past daily puzzles", "Catch up on any day you missed")
                 }
                 .padding(.horizontal, 24)
-                purchase.padding(.horizontal, 24)
+                .frame(maxWidth: 560)
+            }
+            .padding(.bottom, 20)
+            .frame(maxWidth: .infinity)
+        }
+        // Pinned, so the price and button never sit below the fold.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 2) {
+                purchase
                 HStack(spacing: 18) {
                     Button("Restore purchase") { Task { restoreMessage = await model.store.restore() ? "Your purchase is back." : "No past purchase was found for this Apple Account." } }
                     Link("Privacy", destination: Links.privacy)
                     Link("Terms", destination: Links.terms)
                 }
-                .font(.label(.footnote)).foregroundStyle(Theme.softInk).frame(minHeight: 44)
+                .font(.label(.footnote)).foregroundStyle(Theme.softInk).lineLimit(1).minimumScaleFactor(0.7)
+                .frame(minHeight: 44)
             }
-            .padding(.bottom, 16)
+            .padding(.horizontal, 24).padding(.top, 14)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
+            .background(Theme.paper.shadow(.drop(color: .black.opacity(0.08), radius: 10, y: -3)))
         }
         .background(Theme.paper)
         .overlay(alignment: .topTrailing) {

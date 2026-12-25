@@ -3,6 +3,7 @@ import SwiftUI
 struct LifeListView: View {
     @Environment(AppModel.self) private var model
     @State private var selected: Species?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let found = model.save.lifeList
@@ -26,18 +27,23 @@ struct LifeListView: View {
         }
     }
 
+    private var isLarge: Bool { typeSize.isAccessibilitySize }
+    private var row: AnyLayout { isLarge ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10)) }
+    private var tile: AnyLayout { isLarge ? AnyLayout(HStackLayout(spacing: 14)) : AnyLayout(VStackLayout(spacing: 6)) }
+
     private func section(_ title: String, _ birds: [(String, String)], _ found: Set<String>) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.display(.headline)).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
-            HStack(alignment: .top, spacing: 10) {
+            row {
                 ForEach(birds, id: \.0) { id, how in
                     let isFound = found.contains(id), s = Species.byID[id]!
                     Button { selected = s } label: {
-                        VStack(spacing: 6) {
+                        tile {
                             Silhouette(species: id, found: isFound, small: false).frame(height: 88)
                             Text(isFound ? s.name : how).font(.label(.caption, isFound ? .bold : .medium))
                                 .foregroundStyle(isFound ? Theme.ink : Theme.softInk)
-                                .multilineTextAlignment(.center).lineLimit(3, reservesSpace: true).minimumScaleFactor(0.8)
+                                .multilineTextAlignment(isLarge ? .leading : .center).lineLimit(3, reservesSpace: !isLarge).minimumScaleFactor(0.8)
+                                .frame(maxWidth: isLarge ? .infinity : nil, alignment: .leading)
                         }
                         .frame(maxWidth: .infinity)
                         .card(padding: 10)

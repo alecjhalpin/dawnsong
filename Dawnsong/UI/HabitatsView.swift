@@ -82,6 +82,7 @@ struct Silhouette: View {
 struct HabitatView: View {
     let habitat: Habitat
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let next = model.save.nextLevel(in: habitat.id)
@@ -103,7 +104,8 @@ struct HabitatView: View {
 
     private var birds: some View {
         let done = model.save.solvedCount(habitat.id)
-        return HStack(spacing: 8) {
+        let row = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 8))
+        return row {
             ForEach(Array(habitat.species.enumerated()), id: \.offset) { i, s in
                 let need = Habitat.milestones[i], found = done >= need
                 VStack(spacing: 4) {

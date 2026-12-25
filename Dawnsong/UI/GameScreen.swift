@@ -80,18 +80,21 @@ struct GameTable: View {
                     } else {
                         // Slides up after a win so the panel leaves the board in view.
                         Spacer(minLength: 8).frame(maxHeight: win == nil ? .infinity : 8)
-                        board.frame(maxWidth: 760).padding(.horizontal, 12)
+                        // The footer gets the height it needs, then the board, then the gaps.
+                        board.frame(maxWidth: 760).padding(.horizontal, 12).layoutPriority(1)
                         Spacer(minLength: 12)
-                        footer.frame(maxWidth: 600).padding(.horizontal, 16).padding(.bottom, 10)
+                        footer.frame(maxWidth: 600).padding(.horizontal, 16).padding(.bottom, 10).layoutPriority(2)
                     }
                 }
                 if let win {
-                    WinPanel(summary: win, id: session.id, replay: { Task { await sing() } }, next: { goTo($0) }, close: { dismiss() })
+                    WinPanel(summary: win, id: session.id, compact: geo.size.height < 700, replay: { Task { await sing() } }, next: { goTo($0) }, close: { dismiss() })
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                         .zIndex(1)
                 }
             }
         }
+        // Past this size the text would crowd out the board.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .background(alignment: .top) {
             Scenery(style: habitat.scenery).frame(height: 260)
                 .overlay(LinearGradient(colors: [.clear, Theme.paper], startPoint: .init(x: 0.5, y: 0.35), endPoint: .bottom))
