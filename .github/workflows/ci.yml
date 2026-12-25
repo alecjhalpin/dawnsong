@@ -2,6 +2,7 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'fastlane/**']
   workflow_dispatch:
 
 concurrency:
@@ -22,48 +23,25 @@ jobs:
       - run: swift run -c release levelgen verify Dawnsong/Resources/Levels/*.txt
 
   ios:
-    name: iPhone and iPad
+    name: ${{ matrix.job }}
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [tests, purchase, shots-iphone, shots-ipad, archive]
     permissions:
-      contents: write   # publishes logs and screenshots to the ci-results branch
+      contents: write   # publishes logs and screenshots to a ci/<job> branch
     steps:
       - uses: actions/checkout@v4
-      - name: Build
-        run: |
-          mkdir -p out && set -o pipefail
-          xcodebuild -version | tee out/xcode.txt
-          xcodebuild build-for-testing -project Dawnsong.xcodeproj -scheme Dawnsong \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1 \
-            || { grep -E 'error:|fatal' out/build.log | sort -u | head -60 | tee out/errors.txt; exit 1; }
-          grep -E 'warning:' out/build.log | sort -u | head -40 > out/warnings.txt || true
-      - name: Test and take screenshots
-        run: |
-          set -o pipefail
-          chmod +x Tools/ci/screenshots.sh
-          Tools/ci/screenshots.sh out > out/screens.log 2>&1 &
-          shots=$!
-          code=0
-          xcodebuild test-without-building -project Dawnsong.xcodeproj -scheme Dawnsong \
-            -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build \
-            -resultBundlePath out/tests.xcresult > out/test.log 2>&1 || code=$?
-          grep -E "Test Case .*(passed|failed)|error:|Executed" out/test.log | tail -80 > out/tests.txt || true
-          xcrun xcresulttool export attachments --path out/tests.xcresult --output-path out/attachments || true
-          rm -rf out/tests.xcresult
-          wait $shots || code=1
-          exit $code
-      - name: Release build
-        run: |
-          xcodebuild archive -project Dawnsong.xcodeproj -scheme Dawnsong -destination 'generic/platform=iOS' \
-            -archivePath build/Dawnsong.xcarchive CODE_SIGNING_ALLOWED=NO > out/archive.log 2>&1 \
-            || { grep -E 'error:' out/archive.log | sort -u | head -40 | tee out/archive-errors.txt; exit 1; }
-          APP=build/Dawnsong.xcarchive/Products/Applications/Dawnsong.app
-          { du -sh "$APP"; plutil -p "$APP/Info.plist"; } | tee out/archive.txt
+      - name: Run
+        run: Tools/ci/${{ startsWith(matrix.job, 'shots') && 'shots' || matrix.job }}.sh out ${{ matrix.job }}
       - name: Publish results
         if: always()
         run: |
-          echo "commit ${GITHUB_SHA} status ${{ job.status }}" > out/status.txt
-          rm -f out/build.log.gz; gzip -f out/*.log || true
-          cd out && git init -q -b ci-results && git add -A
+          mkdir -p out && cd out
+          echo "commit ${GITHUB_SHA} status ${{ job.status }}" > status.txt
+          gzip -f ./*.log 2>/dev/null || true
+          git init -q -b results && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Results for ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "results:refs/heads/ci/${{ matrix.job }}"

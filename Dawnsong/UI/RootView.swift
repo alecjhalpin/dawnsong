@@ -52,10 +52,10 @@ struct TodayView: View {
             Scenery(style: Habitat.all[0].scenery)
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Dawnsong").font(.system(size: 40, weight: .bold, design: .serif)).foregroundStyle(Color(hex: 0x17383A))
+                    Text("Dawnsong").font(.system(size: 40, weight: .bold, design: .serif)).foregroundStyle(Theme.skyInk)
                         .accessibilityAddTraits(.isHeader)
                     Text(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                        .font(.label(.subheadline)).foregroundStyle(Color(hex: 0x17383A).opacity(0.85))
+                        .font(.label(.subheadline)).foregroundStyle(Theme.skyInk.opacity(0.85))
                     Spacer()
                 }
                 Spacer()
@@ -70,8 +70,8 @@ struct TodayView: View {
         .frame(height: 316)
         .overlay(alignment: .topTrailing) {
             Button { showsSettings = true } label: {
-                Image(systemName: "gearshape.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Color(hex: 0x17383A))
-                    .frame(width: 44, height: 44).background(.white.opacity(0.55), in: Circle())
+                Image(systemName: "gearshape.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.skyInk)
+                    .frame(width: 44, height: 44).background(Theme.card.opacity(0.6), in: Circle())
             }
             .accessibilityLabel("Settings")
             .padding(.top, 62).padding(.trailing, 16)

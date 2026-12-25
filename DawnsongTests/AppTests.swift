@@ -7,7 +7,7 @@ import XCTest
 final class AppTests: XCTestCase {
     func testEveryBirdHasItsArtAndSong() {
         for s in Species.all {
-            for name in ["idle", "sing", "sleep", "idle-small", "sing-small"] {
+            for name in ["idle", "sing", "idle-small", "sing-small", "sleep-small"] {
                 XCTAssertNotNil(UIImage(named: "\(s.id)-\(name)"), "\(s.id)-\(name)")
             }
             XCTAssertNotNil(Bundle.main.url(forResource: "song-\(s.id)", withExtension: "m4a"), s.id)
@@ -35,7 +35,10 @@ final class AppTests: XCTestCase {
             XCTAssertEqual(a, m.flock(for: .habitat(1, 2), size: size))
         }
     }
+}
 
+@MainActor
+final class PurchaseTests: XCTestCase {
     func testBuyingUnlocksAndRefundLocks() async throws {
         let session = try SKTestSession(configurationFileNamed: "Dawnsong")
         session.disableDialogs = true

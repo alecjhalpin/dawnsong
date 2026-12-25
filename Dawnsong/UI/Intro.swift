@@ -29,6 +29,12 @@ enum Intro: String, CaseIterable, Identifiable {
     }
 }
 
+/// Carries its cards into the sheet, so the sheet can never open without them.
+struct IntroSet: Identifiable, Equatable {
+    let cards: [Intro]
+    var id: String { cards.map(\.rawValue).joined() }
+}
+
 struct IntroSheet: View {
     let intros: [Intro]
     @State private var page = 0

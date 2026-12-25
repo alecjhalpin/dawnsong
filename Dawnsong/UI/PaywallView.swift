@@ -16,6 +16,12 @@ struct PaywallView: View {
         ScrollView {
             VStack(spacing: 20) {
                 header
+                if !model.isUnlocked {
+                    VStack(spacing: 6) {
+                        Text("Unlock the Full Flock").font(.display(.title)).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                        Text("One payment. No ads and no subscription.").font(.label(.subheadline, .medium)).foregroundStyle(Theme.softInk)
+                    }
+                }
                 VStack(alignment: .leading, spacing: 14) {
                     line("map.fill", "Five more habitats", "225 boards, from the Marsh to the High Canopy")
                     line("music.note", "Duets", "A new kind of clue that starts in the Meadow")
@@ -69,8 +75,6 @@ struct PaywallView: View {
                 Text("Thank you for supporting a small game.").font(.label(.subheadline, .medium)).foregroundStyle(Theme.softInk)
                 Button { dismiss() } label: { Text("Start exploring").frame(maxWidth: .infinity) }.buttonStyle(MainButtonStyle())
             } else {
-                Text("Unlock the Full Flock").font(.display(.title)).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
-                Text("One payment. No ads and no subscription.").font(.label(.subheadline, .medium)).foregroundStyle(Theme.softInk)
                 switch model.store.phase {
                 case .unavailable:
                     Text("The App Store can’t be reached right now.").font(.label(.subheadline, .medium)).foregroundStyle(Theme.softInk)

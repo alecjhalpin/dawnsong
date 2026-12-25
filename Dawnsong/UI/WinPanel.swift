@@ -46,6 +46,7 @@ struct WinPanel: View {
             .padding(.horizontal, 22).padding(.top, 22).padding(.bottom, 10)
             .frame(maxWidth: 520)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+            .compositingGroup()
             .shadow(color: .black.opacity(0.22), radius: 26, y: 8)
             .padding(.horizontal, 12).padding(.bottom, 10)
         }

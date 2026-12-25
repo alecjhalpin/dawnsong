@@ -27,7 +27,8 @@ enum Demo {
         case "habitats": m.tab = .habitats
         case "lifelist": m.tab = .lifeList
         case "board": m.playing = .habitat(1, 30); s.boards["h1-30"] = partial(m, .habitat(1, 30), 0.6)
-        case "posts", "hint": m.playing = .habitat(3, 20); s.boards["h3-20"] = partial(m, .habitat(3, 20), 0.5)
+        case "posts": m.playing = .habitat(3, 33); s.boards["h3-33"] = partial(m, .habitat(3, 33), 0.4)
+        case "hint": m.playing = .habitat(3, 38); s.boards["h3-38"] = partial(m, .habitat(3, 38), 0.15)
         case "duets": m.playing = .habitat(4, 30); s.boards["h4-30"] = partial(m, .habitat(4, 30), 0.5)
         case "win": m.playing = .habitat(2, 24); s.boards["h2-24"] = partial(m, .habitat(2, 24), 1)
         case "paywall": m.showsPaywall = true

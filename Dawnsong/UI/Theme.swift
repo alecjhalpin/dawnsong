@@ -17,6 +17,8 @@ enum Theme {
     static let paper = Color(light: 0xF7F0E1, dark: 0x101B28)
     static let card = Color(light: 0xFFFBF1, dark: 0x1B2A3B)
     static let ink = Color(light: 0x20343A, dark: 0xF3ECDC)
+    /// Text that sits straight on a sky.
+    static let skyInk = Color(light: 0x17383A, dark: 0xF3ECDC)
     static let softInk = Color(light: 0x5C6B6B, dark: 0xA9B4BB)
     static let accent = Color(light: 0xC94A2C, dark: 0xF58A6B)
     static let button = Color(light: 0xC94A2C, dark: 0xD9583A)

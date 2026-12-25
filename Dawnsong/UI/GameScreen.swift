@@ -24,7 +24,7 @@ struct GameScreen: View {
                 }
             } else {
                 VStack(spacing: 14) {
-                    BirdImage(species: model.habitat(for: id).species[0], pose: .sleep).frame(width: 120)
+                    BirdImage(species: model.habitat(for: id).species[0], pose: .sleep, small: true).frame(width: 120)
                     ProgressView()
                     Text("Finding a fresh board").font(.label(.subheadline)).foregroundStyle(Theme.softInk)
                 }
@@ -57,8 +57,7 @@ struct GameTable: View {
     @State private var singing: Int?
     @State private var chorus = false
     @State private var win: WinSummary?
-    @State private var intros: [Intro] = []
-    @State private var showsIntro = false
+    @State private var intro: IntroSet?
     @State private var confirmsRestart = false
 
     private var letters: Bool { model.save.settings.treeLetters }
@@ -80,7 +79,7 @@ struct GameTable: View {
                         .frame(maxHeight: .infinity)
                     } else {
                         Spacer(minLength: 8)
-                        board.frame(maxWidth: 680).padding(.horizontal, 12)
+                        board.frame(maxWidth: 760).padding(.horizontal, 12)
                         Spacer(minLength: 12)
                         footer.frame(maxWidth: 600).padding(.horizontal, 16).padding(.bottom, 10)
                     }
@@ -101,7 +100,7 @@ struct GameTable: View {
         .onAppear(perform: prepareIntros)
         .onDisappear(perform: store)
         .onChange(of: phase) { _, now in if now != .active { store() } }
-        .sheet(isPresented: $showsIntro, onDismiss: finishIntro) { IntroSheet(intros: intros) }
+        .sheet(item: $intro) { IntroSheet(intros: $0.cards) }
         .confirmationDialog("Clear the whole board?", isPresented: $confirmsRestart, titleVisibility: .visible) {
             Button("Clear board", role: .destructive) { withAnimation { session.restart() } }
         }
@@ -122,7 +121,7 @@ struct GameTable: View {
             .padding(.horizontal, 16).padding(.vertical, 6)
             .background(Theme.card.opacity(0.88), in: Capsule())
             Spacer()
-            circleButton("questionmark", "How to play") { intros = Intro.needed(for: session.puzzle); showsIntro = true }
+            circleButton("questionmark", "How to play") { intro = IntroSet(cards: Intro.needed(for: session.puzzle)) }
         }
         .padding(.horizontal, 14)
         .padding(.top, 6)
@@ -139,7 +138,6 @@ struct GameTable: View {
 
     private var board: some View {
         BoardView(session: session, flock: flock, letters: letters, singing: singing, chorus: chorus, onTap: tap, onPaint: paint)
-            .shadow(color: .black.opacity(0.14), radius: 14, y: 6)
             .overlay { if chorus { NoteBurst().allowsHitTesting(false) } }
     }
 
@@ -306,21 +304,20 @@ struct GameTable: View {
     private func keepTime() async {
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(1))
-            if phase == .active, !showsIntro, !session.isSolved, !Task.isCancelled { session.seconds += 1 }
+            if phase == .active, intro == nil, !session.isSolved, !Task.isCancelled { session.seconds += 1 }
         }
     }
 
     private func prepareIntros() {
-        intros = Intro.needed(for: session.puzzle).filter { !model.save.seenIntros.contains($0.rawValue) }
-        showsIntro = !intros.isEmpty
+        let unseen = Intro.needed(for: session.puzzle).filter { !model.save.seenIntros.contains($0.rawValue) }
+        if !unseen.isEmpty {
+            intro = IntroSet(cards: unseen)
+            model.save.seenIntros.formUnion(unseen.map(\.rawValue))
+        }
         #if DEBUG
         if Demo.scene == "hint" { session.showHint() }
         if Demo.scene == "win", let last = (session.puzzle.solutionCells - session.birds).first { react(to: session.placeBird(last)) }
         #endif
-    }
-
-    private func finishIntro() {
-        model.save.seenIntros.formUnion(intros.map(\.rawValue))
     }
 }
 

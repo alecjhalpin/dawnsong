@@ -16,10 +16,16 @@ final class SoundPlayer {
     private let soft = UIImpactFeedbackGenerator(style: .soft)
     private let notice = UINotificationFeedbackGenerator()
 
-    init() {
+    private var isReady = false
+
+    /// Loads the common sounds a few at a time once the first screen is up, so launch stays quick.
+    func warmUp() async {
+        guard !isReady else { return }
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
-        for i in 0..<10 { load("note\(i)", "wav", copies: 2) }
-        for e in [Effect.mark, .unmark, .tap] { load(e.rawValue, "wav", copies: 3) }
+        isReady = true
+        if musicOn { startMusic() }
+        for e in [Effect.mark, .unmark, .tap] { load(e.rawValue, "wav", copies: 3); await Task.yield() }
+        for i in 0..<10 { load("note\(i)", "wav", copies: 2); await Task.yield() }
     }
 
     private func load(_ name: String, _ ext: String, copies: Int) {
@@ -37,6 +43,7 @@ final class SoundPlayer {
     }
 
     private func startMusic() {
+        guard isReady else { return }
         // Never talk over someone's own music or podcast.
         guard !AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint else { return }
         if music == nil, let url = Bundle.main.url(forResource: "ambience", withExtension: "m4a") {

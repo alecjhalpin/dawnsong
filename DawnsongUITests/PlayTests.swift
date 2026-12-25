@@ -43,20 +43,6 @@ final class PlayTests: XCTestCase {
         }
     }
 
-    func testLockedHabitatOffersTheUnlockWithAPrice() throws {
-        let session = try SKTestSession(configurationFileNamed: "Dawnsong")
-        session.disableDialogs = true
-        session.clearTransactions()
-        launch("paywall")
-        let buy = app.buttons["buy"]
-        XCTAssertTrue(buy.waitForExistence(timeout: 15))
-        let priced = expectation(for: NSPredicate(format: "label CONTAINS '6.99'"), evaluatedWith: buy)
-        wait(for: [priced], timeout: 15)
-        let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.name = "paywall-price"; shot.lifetime = .keepAlways
-        add(shot)
-    }
-
     func testAccessibilityAudit() throws {
         for scene in ["today", "board", "lifelist"] {
             launch(scene, unlocked: true)
@@ -66,5 +52,29 @@ final class PlayTests: XCTestCase {
                 issue.element?.identifier.hasPrefix("tile-") ?? true
             }
         }
+    }
+}
+
+/// Runs on an older simulator in CI. See Tools/ci/purchase.sh.
+final class PurchaseUITests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUp() { continueAfterFailure = false }
+
+    func testTheUnlockShowsItsPriceAndCanBeBought() throws {
+        let session = try SKTestSession(configurationFileNamed: "Dawnsong")
+        session.disableDialogs = true
+        session.clearTransactions()
+        app.launchArguments = ["-demo", "paywall"]
+        app.launch()
+        let buy = app.buttons["buy"]
+        XCTAssertTrue(buy.waitForExistence(timeout: 15))
+        let priced = expectation(for: NSPredicate(format: "label CONTAINS '6.99'"), evaluatedWith: buy)
+        wait(for: [priced], timeout: 15)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "paywall-price"; shot.lifetime = .keepAlways
+        add(shot)
+        buy.tap()
+        XCTAssertTrue(app.staticTexts["The Full Flock is yours"].waitForExistence(timeout: 20))
     }
 }

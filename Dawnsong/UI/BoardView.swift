@@ -22,7 +22,7 @@ struct BoardView: View {
             let side = min(geo.size.width, geo.size.height)
             let cell = side / CGFloat(n)
             ZStack(alignment: .topLeading) {
-                BoardArt(puzzle: session.puzzle, letters: letters)
+                BoardArt(puzzle: session.puzzle, letters: letters).shadow(color: .black.opacity(0.14), radius: 14, y: 6)
                 if let hint = session.hint { hintLayer(hint, cell) }
                 marksLayer(cell)
                 cluesLayer(cell)
@@ -160,6 +160,7 @@ struct BoardView: View {
                 }
             }
         }
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .transition(.opacity)
@@ -262,8 +263,8 @@ struct BirdTile: View {
             }
             BirdImage(species: species, pose: sings ? .sing : .idle, small: size < 90)
                 .padding(size * 0.03)
-                .scaleEffect(sings && !reduceMotion ? 1.18 : 1, anchor: .bottom)
-                .offset(y: sings && !reduceMotion ? -size * 0.08 : 0)
+                .scaleEffect(sings && !reduceMotion ? 1.36 : 1.2)
+                .offset(y: sings && !reduceMotion ? -size * 0.07 : 0)
         }
         .animation(.spring(duration: 0.24, bounce: 0.5), value: sings)
         .animation(.easeOut(duration: 0.15), value: wrong)
