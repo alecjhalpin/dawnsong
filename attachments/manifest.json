@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8AE78EEB-4FA1-45F8-B224-9DD122CDDA18",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "4A763D0C-4A11-40A0-99D1-0E9D31FB5632.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "paywall-price_0_7BC3C13E-6C89-4E5B-AAF2-164B05FAD61D.png",
+        "timestamp" : 1798191583.374
+      }
+    ],
+    "testIdentifier" : "PurchaseUITests/testTheUnlockShowsItsPriceAndCanBeBought()",
+    "testIdentifierURL" : "test://com.apple.xcode/Dawnsong/DawnsongUITests/PurchaseUITests/testTheUnlockShowsItsPriceAndCanBeBought"
+  }
+]

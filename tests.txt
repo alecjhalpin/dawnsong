@@ -1,0 +1,8 @@
+Test Case '-[DawnsongTests.PurchaseTests testBuyingUnlocksAndRefundLocks]' passed (5.280 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.280 (5.283) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.280 (5.283) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.280 (5.289) seconds
+Test Case '-[DawnsongUITests.PurchaseUITests testTheUnlockShowsItsPriceAndCanBeBought]' passed (28.125 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 28.125 (28.126) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 28.125 (28.127) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 28.125 (28.128) seconds
