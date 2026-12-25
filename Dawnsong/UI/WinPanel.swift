@@ -19,41 +19,36 @@ struct WinPanel: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        VStack {
-            Spacer()
-            VStack(spacing: compact ? 10 : 16) {
-                if let bird = summary.newBirds.first.flatMap({ Species.byID[$0] }) {
-                    VStack(spacing: 6) {
-                        SingingBird(species: bird).frame(width: compact ? 88 : 120, height: compact ? 88 : 120)
-                        Text("New on your life list").font(.label(.subheadline)).foregroundStyle(Theme.accent)
-                        Text(bird.name).font(.display(.title2)).foregroundStyle(Theme.ink)
-                    }
-                } else if !compact {
-                    Text(headline).font(.display(.title2)).foregroundStyle(Theme.ink)
+        VStack(spacing: compact ? 10 : 16) {
+            if let bird = summary.newBirds.first.flatMap({ Species.byID[$0] }) {
+                VStack(spacing: 6) {
+                    SingingBird(species: bird).frame(width: compact ? 88 : 120, height: compact ? 88 : 120)
+                    Text("New on your life list").font(.label(.subheadline)).foregroundStyle(Theme.accent)
+                    Text(bird.name).font(.display(.title2)).foregroundStyle(Theme.ink)
                 }
-                HStack(spacing: 10) {
-                    fact("clock", clock(summary.seconds), summary.isBest ? "New best" : "Time")
-                    fact("lightbulb", "\(summary.hints)", summary.hints == 1 ? "Hint" : "Hints")
-                    if case .daily = id { fact("sunrise.fill", "\(model.save.streak(today: model.today))", "Day streak") }
-                }
-                mainButton
-                HStack(spacing: 24) {
-                    Button { replay() } label: { Label("Sing again", systemImage: "music.note") }
-                    ShareLink(item: shareText) { Label("Share", systemImage: "square.and.arrow.up") }
-                    if hasNext { Button("Done", action: close) }
-                }
-                .font(.label(.subheadline)).foregroundStyle(Theme.ink)
-                .lineLimit(1).minimumScaleFactor(0.7)
-                .frame(minHeight: 44)
+            } else if !compact {
+                Text(headline).font(.display(.title2)).foregroundStyle(Theme.ink)
             }
-            .padding(.horizontal, compact ? 16 : 22).padding(.top, compact ? 16 : 22).padding(.bottom, compact ? 4 : 10)
-            .frame(maxWidth: 520)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-            .compositingGroup()
-            .shadow(color: .black.opacity(0.22), radius: 26, y: 8)
-            .padding(.horizontal, 12).padding(.bottom, 10)
+            HStack(spacing: 10) {
+                fact("clock", clock(summary.seconds), summary.isBest ? "New best" : "Time")
+                fact("lightbulb", "\(summary.hints)", summary.hints == 1 ? "Hint" : "Hints")
+                if case .daily = id { fact("sunrise.fill", "\(model.save.streak(today: model.today))", "Day streak") }
+            }
+            mainButton
+            HStack(spacing: 24) {
+                Button { replay() } label: { Label("Sing again", systemImage: "music.note") }
+                ShareLink(item: shareText) { Label("Share", systemImage: "square.and.arrow.up") }
+                if hasNext { Button("Done", action: close) }
+            }
+            .font(.label(.subheadline)).foregroundStyle(Theme.ink)
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .frame(minHeight: 44)
         }
-        .frame(maxWidth: .infinity)
+        .padding(.horizontal, compact ? 16 : 22).padding(.top, compact ? 16 : 22).padding(.bottom, compact ? 4 : 10)
+        .frame(maxWidth: 520)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .compositingGroup()
+        .shadow(color: .black.opacity(0.22), radius: 26, y: 8)
     }
 
     private var headline: String {

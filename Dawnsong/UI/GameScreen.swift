@@ -73,7 +73,12 @@ struct GameTable: View {
                     if wide {
                         HStack(spacing: 28) {
                             board.frame(maxWidth: geo.size.height - 90)
-                            VStack(spacing: 18) { Spacer(); footer; Spacer() }.frame(maxWidth: 380)
+                            VStack(spacing: 18) {
+                                Spacer()
+                                if let win { panel(win, in: geo.size) } else { footer }
+                                Spacer()
+                            }
+                            .frame(maxWidth: 380)
                         }
                         .padding(.horizontal, 24)
                         .frame(maxHeight: .infinity)
@@ -83,11 +88,15 @@ struct GameTable: View {
                         // The footer gets the height it needs, then the board, then the gaps.
                         board.frame(maxWidth: 760).padding(.horizontal, 12).layoutPriority(1)
                         Spacer(minLength: 12)
+                        // Keeps its space after a win, but the panel takes its place.
                         footer.frame(maxWidth: 600).padding(.horizontal, 16).padding(.bottom, 10).layoutPriority(2)
+                            .opacity(win == nil ? 1 : 0).accessibilityHidden(win != nil)
                     }
                 }
-                if let win {
-                    WinPanel(summary: win, id: session.id, compact: geo.size.height < 700, replay: { Task { await sing() } }, next: { goTo($0) }, close: { dismiss() })
+                if let win, !wide {
+                    VStack { Spacer(); panel(win, in: geo.size) }
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 12).padding(.bottom, 10)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                         .zIndex(1)
                 }
@@ -111,6 +120,10 @@ struct GameTable: View {
     }
 
     // MARK: Pieces
+
+    private func panel(_ win: WinSummary, in size: CGSize) -> some View {
+        WinPanel(summary: win, id: session.id, compact: size.height < 700, replay: { Task { await sing() } }, next: { goTo($0) }, close: { dismiss() })
+    }
 
     private var header: some View {
         HStack {

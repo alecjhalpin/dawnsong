@@ -91,6 +91,9 @@ final class LandscapeTests: XCTestCase {
             app.launchArguments = ["-demo", scene, "-unlocked"]
             app.launch()
             sleep(scene == "win" ? 9 : 3)
+            if scene == "win" {
+                XCTAssertGreaterThan(app.buttons["win-next"].frame.minX, app.descendants(matching: .any)["tile-5"].frame.maxX, "the win panel should sit beside the board")
+            }
             let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             shot.name = "landscape-\(scene)"; shot.lifetime = .keepAlways
             add(shot)
