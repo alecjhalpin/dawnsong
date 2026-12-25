@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.alechalpin.dawnsong'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"intro-done" IN identifiers'

@@ -1,0 +1,5 @@
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+2026-12-25 04:28:17.287 appintentsmetadataprocessor[2165:10352] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-25 04:28:18.288 appintentsmetadataprocessor[2178:10422] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-25 04:28:18.936 appintentsmetadataprocessor[2187:10461] warning: Metadata extraction skipped. No AppIntents.framework dependency found.

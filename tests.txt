@@ -1,0 +1,71 @@
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:45: error: -[DawnsongTests.AppTests testBuyingUnlocksAndRefundLocks] : XCTAssertNotNil failed
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:48: error: -[DawnsongTests.AppTests testBuyingUnlocksAndRefundLocks] : XCTAssertTrue failed
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:49: error: -[DawnsongTests.AppTests testBuyingUnlocksAndRefundLocks] : XCTUnwrap failed: expected non-nil value of type "SKTestTransaction"
+Test Case '-[DawnsongTests.AppTests testBuyingUnlocksAndRefundLocks]' failed (1.545 seconds).
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - robin-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - chickadee-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - cardinal-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - goldfinch-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - waxwing-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - oriole-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - bluejay-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - downy-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - nuthatch-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - redwing-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - kingfisher-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - yellowthroat-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - bluebird-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - swallow-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - indigo-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - junco-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - titmouse-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - tanager-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - vermilion-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - cactuswren-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - verdin-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - painted-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - hummingbird-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - woodthrush-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - eurorobin-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - bluetit-sleep
+/Users/runner/work/dawnsong/dawnsong/DawnsongTests/AppTests.swift:11: error: -[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong] : XCTAssertNotNil failed - bullfinch-sleep
+Test Case '-[DawnsongTests.AppTests testEveryBirdHasItsArtAndSong]' failed (12.494 seconds).
+Test Case '-[DawnsongTests.AppTests testFlockIsStableAndLargeEnough]' passed (1.917 seconds).
+Test Case '-[DawnsongTests.AppTests testFreeAndPaidContent]' passed (1.056 seconds).
+	 Executed 4 tests, with 30 failures (0 unexpected) in 17.011 (17.016) seconds
+Test Case '-[DawnsongTests.EngineTests testCellSetBehavesLikeASet]' passed (0.027 seconds).
+Test Case '-[DawnsongTests.EngineTests testConflictsAndSolvedCheck]' passed (0.004 seconds).
+Test Case '-[DawnsongTests.EngineTests testEncodingRoundTrips]' passed (0.512 seconds).
+Test Case '-[DawnsongTests.EngineTests testEveryDeductionIsSound]' passed (0.998 seconds).
+Test Case '-[DawnsongTests.EngineTests testGeneratedPuzzlesHaveExactlyOneSolution]' passed (4.243 seconds).
+Test Case '-[DawnsongTests.EngineTests testSameSeedGivesSamePuzzle]' passed (0.047 seconds).
+Test Case '-[DawnsongTests.EngineTests testTreesAreConnected]' passed (0.009 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 5.840 (5.843) seconds
+Test Case '-[DawnsongTests.GameTests testAutoMarksFollowBirds]' passed (0.004 seconds).
+Test Case '-[DawnsongTests.GameTests testCluesAppearOnlyAfterTheyAreTaught]' passed (0.024 seconds).
+Test Case '-[DawnsongTests.GameTests testDailyCalendar]' passed (0.003 seconds).
+Test Case '-[DawnsongTests.GameTests testEndlessMakesEveryDifficulty]' passed (38.910 seconds).
+Test Case '-[DawnsongTests.GameTests testEveryBundledLevelLoads]' passed (0.402 seconds).
+Test Case '-[DawnsongTests.GameTests testHintsAloneSolveEveryKindOfBoard]' passed (0.223 seconds).
+Test Case '-[DawnsongTests.GameTests testHintsPointOutMistakesFirst]' passed (0.001 seconds).
+Test Case '-[DawnsongTests.GameTests testLevelsOpenWithSlack]' passed (0.003 seconds).
+Test Case '-[DawnsongTests.GameTests testLifeListGrowsAtMilestones]' passed (0.830 seconds).
+Test Case '-[DawnsongTests.GameTests testPlacingTheSolutionWins]' passed (0.006 seconds).
+Test Case '-[DawnsongTests.GameTests testPostsCannotBeChanged]' passed (0.002 seconds).
+Test Case '-[DawnsongTests.GameTests testSavedBoardsRestoreAndIgnoreBadCells]' passed (0.001 seconds).
+Test Case '-[DawnsongTests.GameTests testSaveRoundTripsAndToleratesOldFiles]' passed (0.016 seconds).
+Test Case '-[DawnsongTests.GameTests testStreaksAndHints]' passed (0.427 seconds).
+Test Case '-[DawnsongTests.GameTests testTapCyclesThroughMarkBirdEmpty]' passed (0.003 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 40.855 (40.878) seconds
+	 Executed 26 tests, with 30 failures (0 unexpected) in 63.706 (63.739) seconds
+	 Executed 26 tests, with 30 failures (0 unexpected) in 63.706 (63.744) seconds
+Test Case '-[DawnsongUITests.PlayTests testAccessibilityAudit]' passed (69.178 seconds).
+/Users/runner/work/dawnsong/dawnsong/DawnsongUITests/PlayTests.swift:52: error: -[DawnsongUITests.PlayTests testLockedHabitatOffersTheUnlockWithAPrice] : XCTAssertTrue failed
+Test Case '-[DawnsongUITests.PlayTests testLockedHabitatOffersTheUnlockWithAPrice]' failed (26.834 seconds).
+/Users/runner/work/dawnsong/dawnsong/DawnsongUITests/PlayTests.swift:18: error: -[DawnsongUITests.PlayTests testNewPlayerCanFinishTheFirstBoard] : XCTAssertTrue failed
+Test Case '-[DawnsongUITests.PlayTests testNewPlayerCanFinishTheFirstBoard]' failed (48.285 seconds).
+/Users/runner/work/dawnsong/dawnsong/DawnsongUITests/PlayTests.swift:35: error: -[DawnsongUITests.PlayTests testTappingATileMarksThenPlacesThenClears] : XCTAssertTrue failed
+Test Case '-[DawnsongUITests.PlayTests testTappingATileMarksThenPlacesThenClears]' failed (70.268 seconds).
+	 Executed 4 tests, with 3 failures (0 unexpected) in 214.566 (214.577) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 214.566 (214.585) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 214.566 (214.587) seconds
